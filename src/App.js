@@ -1,25 +1,16 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import PainelDeUsuario from "./components/PainelDeUsuario";
 
-function App() {
+
+
+export default function App(){
+  const [estaLogado, setEstaLogado] = useState(false);
+  //Função que chama o setEstadoLogado
+  function mudaEstado(estado){
+    setEstaLogado(estado);
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    <PainelDeUsuario estaLogado={estaLogado} mudaEstado={mudaEstado}/>
+  )
 }
-
-export default App;
